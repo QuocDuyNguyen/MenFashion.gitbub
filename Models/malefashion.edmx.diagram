@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="f799baa18eda49f1996dda34d375e189" Name="Diagram1" ZoomLevel="77">
+        <EntityTypeShape EntityType="malefashionModel.BANNERS" Width="1.5" PointX="3" PointY="13.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="malefashionModel.BRANDS" Width="1.5" PointX="0.75" PointY="9.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="malefashionModel.CART" Width="1.5" PointX="8.25" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="malefashionModel.CART_ITEMS" Width="1.5" PointX="10.5" PointY="8.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="malefashionModel.CATEGORIES" Width="1.5" PointX="0.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="malefashionModel.COLORS" Width="1.5" PointX="6" PointY="1.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="malefashionModel.CONTACTS" Width="1.5" PointX="5.25" PointY="25.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="malefashionModel.COUPONS" Width="1.5" PointX="6" PointY="21.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="malefashionModel.ORDER_ITEMS" Width="1.5" PointX="10.5" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="malefashionModel.ORDERS" Width="1.5" PointX="8.25" PointY="21" IsExpanded="true" />
+        <EntityTypeShape EntityType="malefashionModel.PRODUCT_IMAGES" Width="1.5" PointX="5.25" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="malefashionModel.PRODUCT_REVIEWS" Width="1.5" PointX="5.25" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="malefashionModel.PRODUCT_VARIANTS" Width="1.5" PointX="8.25" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="malefashionModel.PRODUCTS" Width="1.5" PointX="3" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="malefashionModel.SIZES" Width="1.5" PointX="6" PointY="15.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="malefashionModel.TAGS" Width="1.5" PointX="6.25" PointY="17.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="malefashionModel.USERS" Width="1.5" PointX="3" PointY="3" IsExpanded="true" />
+        <EntityTypeShape EntityType="malefashionModel.WISHLIST" Width="1.5" PointX="5.25" PointY="5" IsExpanded="true" />
+        <AssociationConnector Association="malefashionModel.FK__BANNERS__CATEGOR__778AC167" ManuallyRouted="false" />
+        <AssociationConnector Association="malefashionModel.FK__PRODUCTS__BRAND___09A971A2" ManuallyRouted="false" />
+        <AssociationConnector Association="malefashionModel.FK__CART__USER_ID__787EE5A0" ManuallyRouted="false" />
+        <AssociationConnector Association="malefashionModel.FK__CART_ITEM__CART___797309D9" ManuallyRouted="false" />
+        <AssociationConnector Association="malefashionModel.FK__CART_ITEM__VARIA__7A672E12" ManuallyRouted="false" />
+        <AssociationConnector Association="malefashionModel.FK__CATEGORIE__PAREN__7B5B524B" ManuallyRouted="false" />
+        <AssociationConnector Association="malefashionModel.FK__PRODUCTS__CATEGO__08B54D69" ManuallyRouted="false" />
+        <AssociationConnector Association="malefashionModel.FK__PRODUCT_V__COLOR__07C12930" ManuallyRouted="false" />
+        <AssociationConnector Association="malefashionModel.FK__CONTACTS__USER_I__7C4F7684" ManuallyRouted="false" />
+        <AssociationConnector Association="malefashionModel.FK__ORDERS__COUPON_I__00200768" ManuallyRouted="false" />
+        <AssociationConnector Association="malefashionModel.FK__ORDER_ITE__ORDER__7D439ABD" ManuallyRouted="false" />
+        <AssociationConnector Association="malefashionModel.FK__ORDER_ITE__VARIA__7E37BEF6" ManuallyRouted="false" />
+        <AssociationConnector Association="malefashionModel.FK__ORDERS__USER_ID__7F2BE32F" ManuallyRouted="false" />
+        <AssociationConnector Association="malefashionModel.FK__PRODUCT_I__PRODU__01142BA1" ManuallyRouted="false" />
+        <AssociationConnector Association="malefashionModel.FK__PRODUCT_R__PRODU__02084FDA" ManuallyRouted="false" />
+        <AssociationConnector Association="malefashionModel.FK__PRODUCT_R__USER___02FC7413" ManuallyRouted="false" />
+        <AssociationConnector Association="malefashionModel.FK__PRODUCT_V__PRODU__05D8E0BE" ManuallyRouted="false" />
+        <AssociationConnector Association="malefashionModel.FK__PRODUCT_V__SIZE___06CD04F7" ManuallyRouted="false" />
+        <AssociationConnector Association="malefashionModel.FK__WISHLIST__PRODUC__0B91BA14" ManuallyRouted="false" />
+        <AssociationConnector Association="malefashionModel.FK__WISHLIST__USER_I__0A9D95DB" ManuallyRouted="false" />
+        <AssociationConnector Association="malefashionModel.PRODUCT_TAGS" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

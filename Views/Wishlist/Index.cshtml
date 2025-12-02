@@ -1,0 +1,84 @@
+﻿@model IEnumerable<MaleFashion.Models.ProductViewModel>
+
+@{
+    ViewBag.Title = "My Wishlist";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="breadcrumb-option">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb__text">
+                    <h4>Wishlist</h4>
+                    <div class="breadcrumb__links">
+                        <a href="/">Home</a>
+                        <span>My Wishlist</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="shopping-cart spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="shopping__cart__table">
+                    @if (Model.Any())
+                    {
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Price</th>
+                                    <th>Stock Status</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td class="product__cart__item">
+                                            <div class="product__cart__item__pic">
+                                                <img src="@Url.Content(item.ImagePath)" alt="" style="width: 90px;">
+                                            </div>
+                                            <div class="product__cart__item__text">
+                                                <h6>@item.Name</h6>
+                                                <div class="rating">
+                                                    @for (int i = 1; i <= 5; i++)
+                                                    {<i class="fa @(i<=item.Rating?"fa-star":"fa-star-o")"></i>}
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="cart__price">@item.Price.ToString("C")</td>
+                                        <td class="cart__stock"><span style="color: green;">In Stock</span></td>
+                                        <td class="cart__close">
+                                            <a href="@Url.Action("Remove", "Wishlist", new { productId = item.Id })"
+                                               style="color: black; font-size: 18px;">
+                                                <i class="fa fa-close"></i>
+                                            </a>
+                                            <a href="@Url.Action("Add", "ShoppingCart", new { id = item.Id })"
+                                               class="primary-btn" style="padding: 10px 20px; margin-left: 10px;">
+                                                Add to Cart
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <div class="text-center">
+                            <h3>Your wishlist is empty!</h3>
+                            <a href="@Url.Action("Products", "Shop")" class="primary-btn mt-3">Continue Shopping</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

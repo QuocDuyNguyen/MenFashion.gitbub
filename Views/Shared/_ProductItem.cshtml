@@ -1,0 +1,62 @@
+﻿@model MaleFashion.Models.ProductViewModel
+
+@{
+    // Kiểm tra null cho itemClass để tránh lỗi
+    var itemClass = "product__item" + (Model.IsSale ? " sale" : "");
+}
+
+<div class="@itemClass">
+    <div class="product__item__pic set-bg" data-setbg="@Url.Content(Model.ImagePath)">
+
+        @if (Model.IsNew)
+        {
+            <span class="label">New</span>
+        }
+        @* Dùng else if để không hiện 2 nhãn cùng lúc *@
+        else if (Model.IsSale)
+        {
+            <span class="label">Sale</span>
+        }
+
+        <ul class="product__hover">
+            <li>
+                <a href="@Url.Action("Add", "Wishlist", new { productId = Model.Id })">
+                    <img src="@Url.Content("~/dist/img/icon/heart.png")" alt="">
+                </a>
+            </li>
+            <li><a href="#"><img src="@Url.Content("~/dist/img/icon/compare.png")" alt=""> <span>Compare</span></a></li>
+            @* QUAN TRỌNG: Thêm new { id = Model.Id } để link tới đúng sản phẩm *@
+            <li>
+                <a href="@Url.Action("Details", "Shop", new { id = Model.Id })">
+                    <img src="@Url.Content("~/dist/img/icon/search.png")" alt="">
+                </a>
+            </li>
+        </ul>
+    </div>
+    <div class="product__item__text">
+        <h6>@Model.Name</h6>
+
+        @* Giả sử nút Add To Cart sẽ gọi Action Add trong ShoppingCartController *@
+        <a href="@Url.Action("Add", "ShoppingCart", new { id = Model.Id })" class="add-cart">+ Add To Cart</a>
+
+        <div class="rating">
+            @for (var i = 1; i <= 5; i++)
+            {
+                <i class="fa @(i <= Model.Rating ? "fa-star" : "fa-star-o")"></i>
+            }
+        </div>
+        <h5>@Model.Price.ToString("C")</h5>
+
+        <div class="product__color__select">
+            <label>
+                <input type="radio" id="pc-1">
+            </label>
+            <label class="active black">
+                <input type="radio" id="pc-2">
+            </label>
+            <label class="grey">
+                <input type="radio" id="pc-3">
+            </label>
+        </div>
+    </div>
+</div>

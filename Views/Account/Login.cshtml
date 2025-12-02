@@ -1,0 +1,65 @@
+﻿@model MaleFashion.Models.LoginViewModel
+@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="breadcrumb-option">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb__text">
+                    <h4>Login</h4>
+                    <div class="breadcrumb__links">
+                        <a href="/">Home</a>
+                        <span>Login</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="checkout spad">
+    <div class="container">
+        <div class="checkout__form">
+            <div class="row d-flex justify-content-center">
+                <div class="col-lg-6 col-md-6">
+
+                    @* HIỂN THỊ THÔNG BÁO TỪ SHOPPING CART GỬI SANG *@
+                    @if (TempData["Message"] != null)
+                    {
+                        <div class="alert alert-warning text-center">
+                            @TempData["Message"]
+                        </div>
+                    }
+
+                    <h6 class="checkout__title text-center">Login</h6>
+
+                    @using (Html.BeginForm("Login", "Account", new { returnUrl = ViewBag.ReturnUrl }, FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                        <div class="checkout__input">
+                            <p>Email<span>*</span></p>
+                            @Html.TextBoxFor(m => m.Email, new { placeholder = "Email" })
+                            @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="checkout__input">
+                            <p>Password<span>*</span></p>
+                            @Html.PasswordFor(m => m.Password, new { placeholder = "Password" })
+                            @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+                        </div>
+
+                        <button type="submit" class="site-btn w-100">LOG IN</button>
+
+                        <div class="mt-3 text-center">
+                            <a href="@Url.Action("Register", "Account")">Create an account</a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

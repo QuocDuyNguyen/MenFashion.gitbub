@@ -1,0 +1,21 @@
+﻿@model MaleFashion.Models.CartItemViewModel
+<tr>
+    <td class="product__cart__item">
+        <div class="product__cart__item__pic">
+            <img src="@Url.Content(Model.ImagePath)" alt="">
+        </div>
+        <div class="product__cart__item__text">
+            <h6>@Model.Name</h6>
+            <h5>@Model.UnitPrice.ToString("C")</h5>
+        </div>
+    </td>
+    <td class="quantity__item">
+        <div class="quantity">
+            <div class="pro-qty-2">
+                <input type="text" value="@Model.Quantity">
+            </div>
+        </div>
+    </td>
+    <td class="cart__price">@Model.LineTotal.ToString("C")</td>
+    <td class="cart__close"><i class="fa fa-close"></i></td>
+</tr>

@@ -1,0 +1,132 @@
+﻿@model IEnumerable<MaleFashion.Models.ProductViewModel>
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // Ép kiểu ViewBag về Model chính xác
+    var product = ViewBag.CurrentProduct as MaleFashion.Models.ProductViewModel;
+    var mainImage = product.ImagePath ?? "~/dist/img/shop-details/product-big-2.png";
+}
+
+<section class="shop-details">
+    <div class="product__details__pic">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="product__details__breadcrumb">
+                        <a href="/">Home</a>
+                        <a href="@Url.Action("Products", "Shop")">Shop</a>
+                        <span>@product.Name</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-3 col-md-3">
+                    <ul class="nav nav-tabs" role="tablist">
+                        @if (product.Gallery != null && product.Gallery.Any())
+                        {
+                            int i = 1;
+                            foreach (var img in product.Gallery.Take(4))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link @(i == 1 ? "active" : "")" data-toggle="tab" href="#tabs-@i" role="tab">
+                                        <div class="product__thumb__pic set-bg" data-setbg="@Url.Content(img)"></div>
+                                    </a>
+                                </li>
+                                i++;
+                            }
+                        }
+                    </ul>
+                </div>
+                <div class="col-lg-6 col-md-9">
+                    <div class="tab-content">
+                        @if (product.Gallery != null && product.Gallery.Any())
+                        {
+                            int i = 1;
+                            foreach (var img in product.Gallery.Take(4))
+                            {
+                                <div class="tab-pane @(i == 1 ? "active" : "")" id="tabs-@i" role="tabpanel">
+                                    <div class="product__details__pic__item">
+                                        <img src="@Url.Content(img)" alt="@product.Name">
+                                    </div>
+                                </div>
+                                i++;
+                            }
+                        }
+                        else
+                        {
+                            <div class="tab-pane active" id="tabs-1" role="tabpanel">
+                                <div class="product__details__pic__item">
+                                    <img src="@Url.Content(mainImage)" alt="">
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="product__details__content">
+        <div class="container">
+            <div class="row d-flex justify-content-center">
+                <div class="col-lg-8">
+                    <div class="product__details__text">
+                        <h4>@product.Name</h4>
+                        <div class="rating">
+                            @for (int k = 1; k <= 5; k++)
+                            {<i class="fa @(k<=product.Rating?"fa-star":"fa-star-o")"></i>}
+                            <span> - 5 Reviews</span>
+                        </div>
+                        <h3>@product.Price.ToString("C")</h3>
+                        <p>@Html.Raw(product.Description)</p>
+
+                        <div class="product__details__option">
+                            <div class="product__details__option__size">
+                                <span>Size:</span>
+                                <label class="active" for="xl">xl <input type="radio" id="xl"></label>
+                                <label for="l">l <input type="radio" id="l"></label>
+                            </div>
+                        </div>
+
+                        <div class="product__details__cart__option">
+                            @* Tạo form gửi về ShoppingCart/Add *@
+                            @using (Html.BeginForm("Add", "ShoppingCart", FormMethod.Get))
+                            {
+                                @* Truyền ID sản phẩm (ẩn) *@
+                                <input type="hidden" name="id" value="@product.Id" />
+
+                                <div class="quantity">
+                                    <div class="pro-qty">
+                                        @* Đặt name="quantity" để khớp với controller *@
+                                        <input type="text" name="quantity" value="1">
+                                    </div>
+                                </div>
+
+                                @* Đổi thẻ a thành button submit *@
+                                <button type="submit" class="primary-btn" style="border:none;">add to cart</button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="related spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <h3 class="related-title">Related Product</h3>
+            </div>
+        </div>
+        <div class="row">
+            @foreach (var rel in Model)
+            {
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    @Html.Partial("_ProductItem", rel)
+                </div>
+            }
+        </div>
+    </div>
+</section>

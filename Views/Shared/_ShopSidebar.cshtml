@@ -1,0 +1,108 @@
+﻿@model MaleFashion.Models.SidebarViewModel
+
+<div class="shop__sidebar">
+    <div class="shop__sidebar__search">
+        @* Form gửi dữ liệu GET về Shop/Products *@
+        <form action="@Url.Action("Products", "Shop")" method="get">
+            @* name="search" phải khớp với tham số string search trong Controller *@
+            <input type="text" name="search" placeholder="Search..." value="@ViewBag.SearchTerm">
+            <button type="submit"><span class="icon_search"></span></button>
+        </form>
+    </div>
+
+    <div class="shop__sidebar__accordion">
+        <div class="accordion" id="accordionExample">
+            
+            <div class="card">
+                <div class="card-heading">
+                    <a data-toggle="collapse" data-target="#collapseOne">Categories</a>
+                </div>
+                <div id="collapseOne" class="collapse show" data-parent="#accordionExample">
+                    <div class="card-body">
+                        <div class="shop__sidebar__categories">
+                            <ul class="nice-scroll">
+                                @if (Model.Categories != null)
+                                {
+                                    foreach (var c in Model.Categories)
+                                    {
+                                        <li>
+                                            @* Link: /Shop/Products?categoryId=1 *@
+                                            <a href="@Url.Action("Products", "Shop", new { categoryId = c.Id })">
+                                                @c.Name (@c.Count)
+                                            </a>
+                                        </li>
+                                    }
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-heading">
+                    <a data-toggle="collapse" data-target="#collapseTwo">Branding</a>
+                </div>
+                <div id="collapseTwo" class="collapse show" data-parent="#accordionExample">
+                    <div class="card-body">
+                        <div class="shop__sidebar__brand">
+                            <ul>
+                                @if (Model.Brands != null)
+                                {
+                                    foreach (var b in Model.Brands)
+                                    {
+                                        <li>
+                                            @* Link: /Shop/Products?brandId=2 *@
+                                            <a href="@Url.Action("Products", "Shop", new { brandId = b.Id })">
+                                                @b.Name
+                                            </a>
+                                        </li>
+                                    }
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-heading">
+                    <a data-toggle="collapse" data-target="#collapseThree">Filter Price</a>
+                </div>
+                <div id="collapseThree" class="collapse show" data-parent="#accordionExample">
+                    <div class="card-body">
+                        <div class="shop__sidebar__price">
+                            <ul>
+                                <li><a href="@Url.Action("Products", "Shop", new { minPrice = 0, maxPrice = 50 })">$0.00 - $50.00</a></li>
+                                <li><a href="@Url.Action("Products", "Shop", new { minPrice = 50, maxPrice = 100 })">$50.00 - $100.00</a></li>
+                                <li><a href="@Url.Action("Products", "Shop", new { minPrice = 100, maxPrice = 150 })">$100.00 - $150.00</a></li>
+                                <li><a href="@Url.Action("Products", "Shop", new { minPrice = 150 })">$150.00+</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-heading">
+                    <a data-toggle="collapse" data-target="#collapseSix">Tags</a>
+                </div>
+                <div id="collapseSix" class="collapse show" data-parent="#accordionExample">
+                    <div class="card-body">
+                        <div class="shop__sidebar__tags">
+                            @if (Model.Tags != null)
+                            {
+                                foreach (var t in Model.Tags)
+                                {
+                                    // Khi bấm vào tag, nó sẽ gọi: /Shop/Products?tag=Summer
+                                    var activeClass = (ViewBag.CurrentTag == t) ? "active-tag" : ""; // (Tùy chọn) style nếu muốn
+                                    <a href="@Url.Action("Products", "Shop", new { tag = t })" class="@activeClass">@t</a>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

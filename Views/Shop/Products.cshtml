@@ -1,0 +1,68 @@
+﻿@model MaleFashion.Models.ProductListViewModel
+@{
+    ViewBag.Title = "Products";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="breadcrumb-option">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb__text">
+                    <h4>Shop</h4>
+                    <div class="breadcrumb__links">
+                        <a href="@Url.Content("~/")">Home</a>
+                        <span>Shop</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="shop spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3">
+                @Html.Partial("_ShopSidebar", Model.Sidebar)
+            </div>
+            <div class="col-lg-9">
+                <div class="shop__product__option">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <div class="shop__product__option__left">
+                                <p>Showing @Model.Products.Count() results</p>
+                            </div>
+                        </div>
+                        <div class="shop__product__option__right">
+                            <p>Sort by Price:</p>
+                            <select onchange="location = this.value;">
+                                <option value="@Url.Action("Products", "Shop", new { sortBy = "newest" })">Newest</option>
+                                <option value="@Url.Action("Products", "Shop", new { sortBy = "price_asc" })">Low To High</option>
+                                <option value="@Url.Action("Products", "Shop", new { sortBy = "price_desc" })">High To Low</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <div class="shop__product__option__right">
+                                <p>Sort by Price:</p>
+                                <select>
+                                    <option value="">Low To High</option>
+                                    <option value="">$0 - $55</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    @foreach (var p in Model.Products)
+                    {
+                        <div class="col-lg-4 col-md-6 col-sm-6">
+                            @Html.Partial("_ProductItem", p)
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
